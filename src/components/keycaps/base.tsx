@@ -1,5 +1,6 @@
 import { keymaps } from "@/lib/keymaps";
 import { useKeyStyle } from "@/stores/key_style";
+import { useKeyEvent } from "@/stores/key_event";
 import { KeyEvent } from "@/types/event";
 import { alignmentForRow } from "@/types/style";
 
@@ -7,14 +8,23 @@ export const KeycapBase = ({ event }: { event: KeyEvent }) => {
   const text = useKeyStyle((state) => state.text);
   const layout = useKeyStyle((state) => state.layout);
   const modifier = useKeyStyle((state) => state.modifier);
+  const capsLockOn = useKeyEvent((state) => state.capsLockOn);
   const display = keymaps[event.name];
+
+  // Determine the text transform based on settings
+  const isLetter = display.category === "letter";
+  let effectiveCaps = text.caps;
+  if (text.capsLockAware && isLetter) {
+    // If capsLockAware is enabled, use uppercase when CapsLock is on, lowercase when off
+    effectiveCaps = capsLockOn ? "uppercase" : "lowercase";
+  }
 
   const textColor = event.isModifier() && modifier.highlight ? modifier.textColor : text.color;
   const textStyle: React.CSSProperties = {
     color: textColor,
     lineHeight: 1.2,
     fontSize: text.size,
-    textTransform: text.caps,
+    textTransform: effectiveCaps,
   };
 
   const label = text.variant === "text-short"

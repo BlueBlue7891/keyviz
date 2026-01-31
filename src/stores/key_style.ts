@@ -47,6 +47,7 @@ export interface TextSettings {
     caps: "uppercase" | "capitalize" | "lowercase";
     variant: "icon" | "text" | "text-short";
     alignment: Alignment;
+    capsLockAware: boolean;
 }
 
 export interface BorderSettings {
@@ -139,6 +140,7 @@ const createKeyStyleStore = createSyncedStore<KeyStyleStore>(
             caps: "capitalize",
             variant: "text-short",
             alignment: "center",
+            capsLockAware: true,
         },
         border: {
             enabled: true,

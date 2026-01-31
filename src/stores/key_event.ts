@@ -37,6 +37,8 @@ export interface KeyEventState {
     showMouseEvents: boolean;
     lingerDurationMs: number;
     toggleShortcut: string[];
+    // ───────────── keyboard state ─────────────
+    capsLockOn: boolean;
 }
 
 interface KeyEventActions {
@@ -49,6 +51,7 @@ interface KeyEventActions {
     setShowMouseEvents(value: KeyEventState["showMouseEvents"]): void;
     setLingerDurationMs(value: KeyEventState["lingerDurationMs"]): void;
     setToggleShortcut(value: KeyEventState["toggleShortcut"]): void;
+    setCapsLockOn(value: boolean): void;
     // ───────────── event actions ─────────────
     onEvent(event: EventPayload): void;
     onKeyPress(event: RawKeyEvent): void;
@@ -84,6 +87,7 @@ const createKeyEventStore = createSyncedStore<KeyEventStore>(
         lingerDurationMs: 5_000,
         showMouseEvents: true,
         toggleShortcut: [RawKey.ShiftLeft, RawKey.F10],
+        capsLockOn: false,
 
         setDragThreshold(value: number) {
             set({ dragThreshold: value });
@@ -108,6 +112,9 @@ const createKeyEventStore = createSyncedStore<KeyEventStore>(
         },
         setToggleShortcut(value: string[]) {
             set({ toggleShortcut: value });
+        },
+        setCapsLockOn(value: boolean) {
+            set({ capsLockOn: value });
         },
         onEvent(event: EventPayload) {
             const state = get();
@@ -212,7 +219,10 @@ const createKeyEventStore = createSyncedStore<KeyEventStore>(
                 groups = groups.slice(groups.length - state.maxHistory);
             }
 
-            set({ pressedKeys, groups });
+            // update CapsLock state
+            const capsLockOn = event.name === RawKey.CapsLock ? !state.capsLockOn : state.capsLockOn;
+
+            set({ pressedKeys, groups, capsLockOn });
         },
         ignoreEvent(event, pressedKeys) {
             const state = get();
@@ -240,9 +250,9 @@ const createKeyEventStore = createSyncedStore<KeyEventStore>(
             const kIndex = last >= 0 ? groups[last].keys.findIndex(key => key.name === event.name) : undefined;
             if (kIndex && kIndex >= 0) {
                 groups[last].keys[kIndex].lastPressedAt = Date.now();
-                set({ pressedKeys, groups });
+                set({ pressedKeys, groups, capsLockOn: state.capsLockOn });
             } else {
-                set({ pressedKeys });
+                set({ pressedKeys, capsLockOn: state.capsLockOn });
             }
         },
         onMouseMove(event: MouseMoveEvent) {

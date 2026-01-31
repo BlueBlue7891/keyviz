@@ -292,6 +292,18 @@ export const KeycapSettings = () => {
                                 </ToggleGroup>
                             </ItemActions>
                         </Item>
+                        <Item variant="muted" className="col-span-2">
+                            <ItemContent>
+                                <ItemTitle>Follow CapsLock</ItemTitle>
+                                <ItemDescription>Show uppercase when CapsLock is on, lowercase when off</ItemDescription>
+                            </ItemContent>
+                            <ItemActions>
+                                <Switch
+                                    checked={text.capsLockAware}
+                                    onCheckedChange={(capsLockAware) => setTextStyle({ capsLockAware })}
+                                />
+                            </ItemActions>
+                        </Item>
                     </ItemGroup>
                 </ItemGrid>
                 <ItemGrid>
