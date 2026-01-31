@@ -105,17 +105,26 @@ pub fn start_listener(app_handle: AppHandle, toggle_menu_item: MenuItem<Wry>) {
                     pressed: false,
                 }),
                 EventType::MouseMove { x, y } => {
-                    // Convert Physical -> Logical
+                    // rdev returns screen-relative coordinates (absolute position in multi-monitor setup)
+                    // We need to convert to coordinates relative to the current monitor
+                    let (offset_x, offset_y) = app_state.monitor_position;
+
                     #[cfg(target_os = "macos")]
                     let (logical_x, logical_y) = (
-                        x - app_state.monitor_position.0 as f64,
-                        y - app_state.monitor_position.1 as f64,
+                        x - offset_x as f64,
+                        y - offset_y as f64,
                     );
 
-                    #[cfg(not(target_os = "macos"))]
+                    #[cfg(target_os = "windows")]
+                    let (logical_x, logical_y) = {
+                        // rdev returns absolute screen coordinates
+                        // Subtract monitor position to get coordinates relative to current monitor
+                        (x - offset_x as f64, y - offset_y as f64)
+                    };
+
+                    #[cfg(target_os = "linux")]
                     let (logical_x, logical_y) = {
                         let scale = app_state.monitor_scale;
-                        let (offset_x, offset_y) = app_state.monitor_position;
                         ((x - offset_x as f64) / scale, (y - offset_y as f64) / scale)
                     };
 

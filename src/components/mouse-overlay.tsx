@@ -59,18 +59,22 @@ export const MouseOverlay = () => {
     useEffect(() => {
         if (!positionRef.current) return;
 
+        // Get the device pixel ratio for coordinate conversion
+        // rdev returns physical coordinates, but CSS uses logical pixels
+        const devicePixelRatio = window.devicePixelRatio || 1;
+
         // Zustand subscribe allows us to listen to changes without triggering a component re-render
         const unsubscribe = useKeyEvent.subscribe((state) => {
             const { x, y } = state.mouse;
 
             // Basic visibility check inside the loop to avoid lagging behind state updates
             if (!style.keepHighlight && !state.pressedMouseButton && !style.showIndicator) {
-                // positionRef.current.style.opacity = '0'; 
+                // positionRef.current.style.opacity = '0';
                 return;
             }
 
             positionRef.current!.style.transform =
-                `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+                `translate3d(${x / devicePixelRatio}px, ${y / devicePixelRatio}px, 0) translate(-50%, -50%)`;
         });
 
         return () => unsubscribe();
