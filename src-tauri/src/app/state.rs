@@ -15,7 +15,8 @@ pub struct AppState {
 
 impl AppState {
     pub fn new(app: &tauri::AppHandle) -> Self {
-        let mut toggle_shortcut = vec!["Shift".to_string(), "F10".to_string()];
+        // Default toggle shortcut uses the same format as rdev key names (e.g., "ShiftLeft" not "Shift")
+        let mut toggle_shortcut = vec!["ShiftLeft".to_string(), "F10".to_string()];
 
         // load saved config from store
         if let Ok(store) = app.store("store.json") {
