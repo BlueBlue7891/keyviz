@@ -9,6 +9,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { NumberScrubber } from "../ui/number-input-scrub";
 import { useState } from "react";
 import { Toggle } from "../ui/toggle";
+import { BorderAll01Icon } from "@hugeicons/core-free-icons";
 
 
 export const MouseSettings = () => {
@@ -57,6 +58,22 @@ export const MouseSettings = () => {
                         className="w-32 h-8"
                         value={mouse.size}
                         onChange={(size) => setMouseStyle({ size })}
+                    />
+                </ItemActions>
+            </Item>
+
+            <Item variant="muted">
+                <ItemContent>
+                    <ItemTitle>
+                        <HugeiconsIcon icon={BorderAll01Icon} size="1em" /> Border Width
+                    </ItemTitle>
+                </ItemContent>
+                <ItemActions>
+                    <NumberScrubber
+                        step={1}
+                        value={mouse.borderWidth}
+                        onChange={(borderWidth) => setMouseStyle({ borderWidth })}
+                        className="w-18"
                     />
                 </ItemActions>
             </Item>

@@ -64,6 +64,7 @@ export interface BackgroundSettings {
 export interface MouseSettings {
     showClicks: boolean;
     size: number;
+    borderWidth: number;
     color: string;
     keepHighlight: boolean;
     showIndicator: boolean;
@@ -149,6 +150,7 @@ const createKeyStyleStore = createSyncedStore<KeyStyleStore>(
         mouse: {
             showClicks: false,
             size: 150,
+            borderWidth: 7,
             color: "#009dff",
             keepHighlight: true,
             showIndicator: true,
