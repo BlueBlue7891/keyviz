@@ -115,6 +115,28 @@ export const MouseSettings = () => {
             </ItemActions>
         </Item>
 
+        <Item variant="muted">
+            <ItemContent>
+                <ItemTitle>
+                    <HugeiconsIcon icon={BorderAll01Icon} size="1em" /> Border Scale
+                </ItemTitle>
+                <ItemDescription>
+                    Scale the border width on click
+                </ItemDescription>
+            </ItemContent>
+            <ItemActions>
+                <NumberScrubber
+                    step={0.1}
+                    min={1}
+                    max={25}
+                    value={mouse.borderScale}
+                    onChange={(borderScale) => setMouseStyle({ borderScale })}
+                    className="w-18"
+                    disabled={!mouse.showClicks}
+                />
+            </ItemActions>
+        </Item>
+
         <h2 className="text-sm text-muted-foreground font-medium mt-2">Button Indicator</h2>
         <Item variant="muted">
             <ItemContent>

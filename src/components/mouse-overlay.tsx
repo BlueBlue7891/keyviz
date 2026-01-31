@@ -104,7 +104,7 @@ export const MouseOverlay = () => {
                         animate={{
                             opacity: isVisible ? 1 : 0,
                             scale: show ? 0.5 : 1.0,
-                            borderWidth: style.borderWidth,
+                            borderWidth: show ? style.borderWidth * style.borderScale : style.borderWidth,
                         }}
                         style={{
                             borderColor: style.color,
