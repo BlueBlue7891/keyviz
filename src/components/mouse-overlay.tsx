@@ -85,6 +85,7 @@ export const MouseOverlay = () => {
     if (!shouldRender) return null;
 
     const isVisible = show || style.keepHighlight;
+    const indicatorVisible = style.alwaysShowIndicator || wheel !== 0 || pressedMouseButton;
 
     return (
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
@@ -120,7 +121,7 @@ export const MouseOverlay = () => {
                 {style.showIndicator &&
                     <motion.div
                         className="absolute left-1/2 top-1/2"
-                        animate={{ opacity: isVisible || wheel !== 0 ? 1 : 0 }}
+                        animate={{ opacity: indicatorVisible ? 1 : 0 }}
                         transition={{ duration: 0.2 }}
                     >
                         <MouseIndicator />

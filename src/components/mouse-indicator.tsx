@@ -67,12 +67,13 @@ export const MouseIndicator = () => {
 
     return (
         <div
-            className="bg-black/50 text-white"
+            className="text-white"
             style={{
+                backgroundColor: style.indicatorColor,
                 width: style.indicatorSize,
                 height: style.indicatorSize,
                 marginTop: style.indicatorOffsetY,
-                marginLeft: style.indicatorOffsetX, 
+                marginLeft: style.indicatorOffsetX,
                 borderRadius: "40%",
                 padding: style.indicatorSize * 0.2,
             }}

@@ -4,7 +4,7 @@ import { NumberInput } from "@/components/ui/number-input";
 import { Switch } from "@/components/ui/switch";
 import { useKeyEvent } from "@/stores/key_event";
 import { useKeyStyle } from '@/stores/key_style';
-import { ArrowExpand02Icon, Cursor01Icon, CursorCircleSelection01Icon, CursorEdit01Icon, CursorMagicSelection03FreeIcons, Drag03Icon, KeyboardIcon, Link02Icon, MouseLeftClick05Icon, PaintBoardIcon, Unlink02Icon } from "@hugeicons/core-free-icons";
+import { ArrowExpand02Icon, Cursor01Icon, CursorCircleSelection01Icon, CursorEdit01Icon, CursorMagicSelection03FreeIcons, Drag03Icon, EyeIcon, KeyboardIcon, Link02Icon, MouseLeftClick05Icon, PaintBoardIcon, Unlink02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { NumberScrubber } from "../ui/number-input-scrub";
 import { useState } from "react";
@@ -103,14 +103,14 @@ export const MouseSettings = () => {
                     <HugeiconsIcon icon={Cursor01Icon} size="1em" /> Always Highlight
                 </ItemTitle>
                 <ItemDescription>
-                    Permanently show the ring/icon around the cursor
+                    Permanently show the ring around the cursor
                 </ItemDescription>
             </ItemContent>
             <ItemActions>
                 <Switch
                     checked={mouse.keepHighlight}
                     onCheckedChange={(keepHighlight) => setMouseStyle({ keepHighlight })}
-                    disabled={!mouse.showClicks && !mouse.showIndicator}
+                    disabled={!mouse.showClicks}
                 />
             </ItemActions>
         </Item>
@@ -132,6 +132,42 @@ export const MouseSettings = () => {
                 />
             </ItemActions>
         </Item>
+
+        <Item variant="muted">
+            <ItemContent>
+                <ItemTitle>
+                    <HugeiconsIcon icon={EyeIcon} size="1em" /> Always Show
+                </ItemTitle>
+                <ItemDescription>
+                    Always display the indicator, even without mouse activity
+                </ItemDescription>
+            </ItemContent>
+            <ItemActions>
+                <Switch
+                    checked={mouse.alwaysShowIndicator}
+                    onCheckedChange={(alwaysShowIndicator) => setMouseStyle({ alwaysShowIndicator })}
+                    disabled={!mouse.showIndicator}
+                />
+            </ItemActions>
+        </Item>
+
+        <ItemGrid>
+            <Item variant="muted">
+                <ItemContent>
+                    <ItemTitle>
+                        <HugeiconsIcon icon={PaintBoardIcon} size="1em" /> Color
+                    </ItemTitle>
+                </ItemContent>
+                <ItemActions>
+                    <ColorInput
+                        className="w-32"
+                        value={mouse.indicatorColor}
+                        onChange={(indicatorColor) => setMouseStyle({ indicatorColor })}
+                        disabled={!mouse.showIndicator}
+                    />
+                </ItemActions>
+            </Item>
+        </ItemGrid>
 
         <Item variant="muted">
             <ItemContent>

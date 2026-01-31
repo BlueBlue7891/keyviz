@@ -68,9 +68,11 @@ export interface MouseSettings {
     color: string;
     keepHighlight: boolean;
     showIndicator: boolean;
+    alwaysShowIndicator: boolean;
     indicatorSize: number;
     indicatorOffsetX: number;
     indicatorOffsetY: number;
+    indicatorColor: string;
 }
 
 export interface KeyStyleState {
@@ -154,9 +156,11 @@ const createKeyStyleStore = createSyncedStore<KeyStyleStore>(
             color: "#009dff",
             keepHighlight: true,
             showIndicator: true,
+            alwaysShowIndicator: false,
             indicatorSize: 50,
             indicatorOffsetX: 50,
             indicatorOffsetY: 50,
+            indicatorColor: "#00000080",
         },
 
         setAppearance: (appearance) => set((state) => ({ appearance: { ...state.appearance, ...appearance } })),
