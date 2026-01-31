@@ -71,6 +71,8 @@ export const MouseSettings = () => {
                 <ItemActions>
                     <NumberScrubber
                         step={1}
+                        min={0}
+                        max={mouse.size / 2}
                         value={mouse.borderWidth}
                         onChange={(borderWidth) => setMouseStyle({ borderWidth })}
                         className="w-18"
