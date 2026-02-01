@@ -48,6 +48,7 @@ export interface TextSettings {
     variant: "icon" | "text" | "text-short";
     alignment: Alignment;
     capsLockAware: boolean;
+    boldSpecialKeys: boolean;
 }
 
 export interface BorderSettings {
@@ -141,6 +142,7 @@ const createKeyStyleStore = createSyncedStore<KeyStyleStore>(
             variant: "text-short",
             alignment: "center",
             capsLockAware: true,
+            boldSpecialKeys: true,
         },
         border: {
             enabled: true,

@@ -304,6 +304,18 @@ export const KeycapSettings = () => {
                                 />
                             </ItemActions>
                         </Item>
+                        <Item variant="muted" className="col-span-2">
+                            <ItemContent>
+                                <ItemTitle>Bold Special Keys</ItemTitle>
+                                <ItemDescription>Make modifier and special keys (Ctrl, Shift, Home, End, etc.) bold</ItemDescription>
+                            </ItemContent>
+                            <ItemActions>
+                                <Switch
+                                    checked={text.boldSpecialKeys}
+                                    onCheckedChange={(boldSpecialKeys) => setTextStyle({ boldSpecialKeys })}
+                                />
+                            </ItemActions>
+                        </Item>
                     </ItemGroup>
                 </ItemGrid>
                 <ItemGrid>

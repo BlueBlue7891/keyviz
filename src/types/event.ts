@@ -41,6 +41,8 @@ export const RawKey = {
   ControlLeft: "ControlLeft",
   ControlRight: "ControlRight",
   Alt: "Alt",
+  AltRight: "AltRight",
+  AltGr: "AltGr",
   MetaLeft: "MetaLeft",
   MetaRight: "MetaRight",
   CapsLock: "CapsLock",
@@ -191,9 +193,38 @@ export const MODIFIERS = new Set<string>([
   RawKey.ControlLeft,
   RawKey.ControlRight,
   RawKey.Alt,
+  RawKey.AltRight,
+  RawKey.AltGr,
   RawKey.MetaLeft,
   RawKey.MetaRight,
   RawKey.Function,
+]);
+
+// Special keys that should also be bold (non-letter keys like CapsLock, Tab, Space, etc.)
+export const SPECIAL_KEYS = new Set<string>([
+  "CapsLock",
+  "Tab",
+  "Backspace",
+  "Delete",
+  "Escape",
+  "Space",
+  "Return",
+  "Enter",
+  "ShiftLeft",
+  "ShiftRight",
+  "ControlLeft",
+  "ControlRight",
+  "Alt",
+  "AltRight",
+  "AltGr",
+  "MetaLeft",
+  "MetaRight",
+  // Navigation keys
+  "Home",
+  "End",
+  "PageUp",
+  "PageDown",
+  "Insert",
 ]);
 
 export class KeyEvent {
@@ -214,6 +245,10 @@ export class KeyEvent {
 
   isModifier(): boolean {
     return MODIFIERS.has(this.name);
+  }
+
+  isSpecialKey(): boolean {
+    return SPECIAL_KEYS.has(this.name);
   }
 
   isNumpad(): boolean {

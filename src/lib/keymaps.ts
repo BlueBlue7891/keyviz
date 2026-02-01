@@ -494,6 +494,23 @@ export const keymaps: Record<string, DisplayData> = {
     };
 });
 
+// AltRight (Right Alt / AltGr)
+['AltRight', 'AltGr'].forEach((key) => {
+    keymaps[key] = {
+        label: switchPlatform({
+            windows: "alt",
+            macos: "option",
+        }),
+        shortLabel: switchPlatform({
+            windows: "alt",
+            macos: "opt",
+        }),
+        glyph: "⌥",
+        icon: OptionIcon,
+        category: "modifier",
+    };
+});
+
 // Shift
 ['ShiftLeft', 'ShiftRight'].forEach((key) => {
     keymaps[key] = {

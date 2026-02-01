@@ -20,11 +20,13 @@ export const KeycapBase = ({ event }: { event: KeyEvent }) => {
   }
 
   const textColor = event.isModifier() && modifier.highlight ? modifier.textColor : text.color;
+  const isBold = text.boldSpecialKeys && (event.isModifier() || event.isSpecialKey());
   const textStyle: React.CSSProperties = {
     color: textColor,
     lineHeight: 1.2,
     fontSize: text.size,
     textTransform: effectiveCaps,
+    fontWeight: isBold ? "bold" : "normal",
   };
 
   const label = text.variant === "text-short"
