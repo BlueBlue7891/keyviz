@@ -76,6 +76,8 @@ export interface MouseSettings {
     indicatorOffsetX: number;
     indicatorOffsetY: number;
     indicatorColor: string;
+    indicatorStrokeColor: string;
+    indicatorHighlightColor: string;
 }
 
 export interface KeyStyleState {
@@ -167,6 +169,8 @@ const createKeyStyleStore = createSyncedStore<KeyStyleStore>(
             indicatorOffsetX: 50,
             indicatorOffsetY: 50,
             indicatorColor: "#00000080",
+            indicatorStrokeColor: "#FFFFFF",
+            indicatorHighlightColor: "#00FF6A",
         },
 
         setAppearance: (appearance) => set((state) => ({ appearance: { ...state.appearance, ...appearance } })),

@@ -173,24 +173,6 @@ export const MouseSettings = () => {
             </ItemActions>
         </Item>
 
-        <ItemGrid>
-            <Item variant="muted">
-                <ItemContent>
-                    <ItemTitle>
-                        <HugeiconsIcon icon={PaintBoardIcon} size="1em" /> Color
-                    </ItemTitle>
-                </ItemContent>
-                <ItemActions>
-                    <ColorInput
-                        className="w-32"
-                        value={mouse.indicatorColor}
-                        onChange={(indicatorColor) => setMouseStyle({ indicatorColor })}
-                        disabled={!mouse.showIndicator}
-                    />
-                </ItemActions>
-            </Item>
-        </ItemGrid>
-
         <Item variant="muted">
             <ItemContent>
                 <ItemTitle>
@@ -205,6 +187,54 @@ export const MouseSettings = () => {
                 />
             </ItemActions>
         </Item>
+
+        <ItemGrid>
+            <Item variant="muted">
+                <ItemContent>
+                    <ItemTitle>
+                        <HugeiconsIcon icon={PaintBoardIcon} size="1em" /> Background
+                    </ItemTitle>
+                </ItemContent>
+                <ItemActions>
+                    <ColorInput
+                        className="w-32"
+                        value={mouse.indicatorColor}
+                        onChange={(indicatorColor) => setMouseStyle({ indicatorColor })}
+                        disabled={!mouse.showIndicator}
+                    />
+                </ItemActions>
+            </Item>
+            <Item variant="muted">
+                <ItemContent>
+                    <ItemTitle>
+                        <HugeiconsIcon icon={PaintBoardIcon} size="1em" /> Outline
+                    </ItemTitle>
+                </ItemContent>
+                <ItemActions>
+                    <ColorInput
+                        className="w-32"
+                        value={mouse.indicatorStrokeColor}
+                        onChange={(indicatorStrokeColor) => setMouseStyle({ indicatorStrokeColor })}
+                        disabled={!mouse.showIndicator}
+                    />
+                </ItemActions>
+            </Item>
+            <Item variant="muted">
+                <ItemContent>
+                    <ItemTitle>
+                        <HugeiconsIcon icon={PaintBoardIcon} size="1em" /> Highlight
+                    </ItemTitle>
+                </ItemContent>
+                <ItemActions>
+                    <ColorInput
+                        className="w-32"
+                        value={mouse.indicatorHighlightColor}
+                        onChange={(indicatorHighlightColor) => setMouseStyle({ indicatorHighlightColor })}
+                        disabled={!mouse.showIndicator}
+                    />
+                </ItemActions>
+            </Item>
+        </ItemGrid>
 
         <Item variant="muted">
             <ItemContent>
