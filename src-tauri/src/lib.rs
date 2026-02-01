@@ -44,6 +44,8 @@ pub fn run() {
 
             // setup tray menu
             let menu = Menu::with_items(app, &[&toggle_item, &settings_item, &quit_item])?;
+            let app_handle = app.handle().clone();
+            let toggle_item_clone = toggle_item.clone();
             let _ = TrayIconBuilder::with_id("keyviz-tray")
                 .icon(Image::from(include_image!("icons/tray.png")))
                 .menu(&menu)
@@ -73,6 +75,15 @@ pub fn run() {
                     }
                     "quit" => std::process::exit(0),
                     _ => println!("um... what?"),
+                })
+                .on_tray_icon_event(move |_tray, event| {
+                    // Handle left double-click on tray icon to toggle listening
+                    use tauri::tray::{MouseButton, TrayIconEvent};
+                    if let TrayIconEvent::DoubleClick { button: MouseButton::Left, .. } = event {
+                        let state = app_handle.state::<Mutex<AppState>>();
+                        let mut app_state = state.lock().unwrap();
+                        app_state.toggle_listener(&app_handle, &toggle_item_clone);
+                    }
                 })
                 .build(app);
 
