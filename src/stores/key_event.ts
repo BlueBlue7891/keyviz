@@ -20,8 +20,9 @@ export interface KeyEventState {
     mouse: {
         x: number;
         y: number;
-        wheel: number;
-        lastScrollAt?: number;
+        wheel: number;           // current scroll direction (-1: up, 1: down, 0: none)
+        lastScrollAt?: number;   // when the last scroll event happened
+        scrollDirection?: number; // direction of the scroll key currently displayed (-1 or 1)
         dragStart?: { x: number; y: number; };
         dragging: boolean;
     };
@@ -71,7 +72,7 @@ const createKeyEventStore = createSyncedStore<KeyEventStore>(
     (set, get) => ({
         pressedKeys: <string[]>[],
         pressedMouseButton: null,
-        mouse: { x: 0, y: 0, wheel: 0, dragging: false },
+        mouse: { x: 0, y: 0, wheel: 0, dragging: false, scrollDirection: undefined },
         groups: <KeyGroup[]>[],
         listening: true,
         settingsOpen: false,
@@ -331,15 +332,25 @@ const createKeyEventStore = createSyncedStore<KeyEventStore>(
         onMouseWheel(event: MouseWheelEvent) {
             // bug: history mode, ctrl + scroll, scroll
             const state = get();
+            const scrollDirection = Math.sign(event.delta_y); // -1 for up, 1 for down
+            const raw_key = scrollDirection > 0 ? RawKey.ScrollUp : RawKey.ScrollDown;
+            const raw_key_opposite = scrollDirection > 0 ? RawKey.ScrollDown : RawKey.ScrollUp;
+
+            // if direction changed, release the previous scroll key first
+            if (state.mouse.scrollDirection !== undefined && state.mouse.scrollDirection !== scrollDirection) {
+                state.onKeyRelease({ type: "KeyEvent", name: raw_key_opposite, pressed: false });
+            }
+
             // update mouse wheel state
             const mouse = {
                 ...state.mouse,
-                wheel: Math.sign(event.delta_y), // -1 for up, 1 for down
-                lastScrollAt: Date.now()
+                wheel: scrollDirection,
+                lastScrollAt: Date.now(),
+                scrollDirection,
             };
-            const raw_key = event.delta_y > 0 ? RawKey.ScrollUp : RawKey.ScrollDown;
+
             // simulate mouse wheel as key press
-            if (state.showMouseEvents && !state.pressedKeys.includes(raw_key)) {
+            if (state.showMouseEvents) {
                 state.onKeyPress({ type: "KeyEvent", name: raw_key, pressed: true });
             }
 
@@ -355,9 +366,10 @@ const createKeyEventStore = createSyncedStore<KeyEventStore>(
 
             // handle scroll linger
             if (state.mouse.lastScrollAt && now - state.mouse.lastScrollAt > SCROLL_LINGER_MS) {
-                // simulate scroll key release
-                state.onKeyRelease({ type: "KeyEvent", name: state.mouse.wheel > 0 ? RawKey.ScrollUp : RawKey.ScrollDown, pressed: false });
-                set({ mouse: { ...state.mouse, wheel: 0, lastScrollAt: undefined } });
+                // release the scroll key when scrolling stops
+                const scrollKey = state.mouse.wheel > 0 ? RawKey.ScrollUp : RawKey.ScrollDown;
+                state.onKeyRelease({ type: "KeyEvent", name: scrollKey, pressed: false });
+                set({ mouse: { ...state.mouse, wheel: 0, lastScrollAt: undefined, scrollDirection: undefined } });
             }
 
             // don't remove keys while styling
