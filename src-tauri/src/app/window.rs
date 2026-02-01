@@ -9,12 +9,37 @@ pub fn config_window(window: &tauri::WebviewWindow) {
     {
         use windows::Win32::Foundation::HWND;
         use windows::Win32::UI::WindowsAndMessaging::{
-            SetWindowPos, HWND_TOPMOST, SWP_NOMOVE, SWP_NOSIZE,
+            GetWindowLongPtrA, SetWindowLongPtrA, SetWindowPos, HWND_TOPMOST,
+            SWP_NOMOVE, SWP_NOSIZE, SWP_NOACTIVATE, SWP_FRAMECHANGED, GWL_EXSTYLE,
         };
 
         let hwnd = HWND(window.hwnd().unwrap().0 as isize);
+
         unsafe {
-            let _ = SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
+            // 获取并设置扩展样式
+            let old_style = GetWindowLongPtrA(hwnd, GWL_EXSTYLE);
+            let new_style = old_style | 0x00080000 | 0x00000080 | 0x08000000; // WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE
+            SetWindowLongPtrA(hwnd, GWL_EXSTYLE, new_style);
+
+            // 设置窗口到顶层
+            SetWindowPos(
+                hwnd,
+                HWND_TOPMOST,
+                0,
+                0,
+                0,
+                0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED,
+            );
+            SetWindowPos(
+                hwnd,
+                HWND_TOPMOST,
+                0,
+                0,
+                0,
+                0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+            );
         }
     }
     #[cfg(target_os = "macos")]
