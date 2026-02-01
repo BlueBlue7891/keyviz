@@ -16,12 +16,12 @@ pub fn config_window(window: &tauri::WebviewWindow) {
         let hwnd = HWND(window.hwnd().unwrap().0 as isize);
 
         unsafe {
-            // 获取并设置扩展样式
+            // Get and set extended window styles
             let old_style = GetWindowLongPtrA(hwnd, GWL_EXSTYLE);
             let new_style = old_style | 0x00080000 | 0x00000080 | 0x08000000; // WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE
             SetWindowLongPtrA(hwnd, GWL_EXSTYLE, new_style);
 
-            // 设置窗口到顶层
+            // Set window to topmost
             SetWindowPos(
                 hwnd,
                 HWND_TOPMOST,
