@@ -3,7 +3,7 @@ import { useKeyStyle } from "@/stores/key_style";
 import { JSX } from "react";
 
 
-const MouseIcon = ({ strokeColor, highlightColor }: { strokeColor: string; highlightColor: string }): JSX.Element => (
+const MouseIcon = ({ strokeColor }: { strokeColor: string; highlightColor: string }): JSX.Element => (
     <svg className="w-full h-full" width="33" height="43" viewBox="0 0 33 43" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M16.5 9.5V1.5" stroke={strokeColor} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M16.5 41.5C28.5 41.5 31.5 32.48 31.5 21.5C31.5 10.52 28.5 1.5 16.5 1.5C4.49986 1.5 1.5 10.5199 1.5 21.5C1.5 32.48 4.49986 41.5 16.5 41.5Z" stroke={strokeColor} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
