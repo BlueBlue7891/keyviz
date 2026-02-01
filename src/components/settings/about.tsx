@@ -7,7 +7,7 @@ import { motion } from "motion/react"
 import { useState } from "react"
 import { toast } from "sonner"
 
-export const VERSION = "2.1.0"
+export const VERSION = "2.1.1"
 
 export const AboutPage = () => {
     const [checking, setChecking] = useState(false);
@@ -78,7 +78,7 @@ export const AboutPage = () => {
             }</h1>
             <p className="text-center text-sm text-muted-foreground">
                 v{VERSION}-beta <br />
-                © 2026 Rahul Mula
+                © 2026 Rahul Mula (modified by Ansen.A)
             </p>
         </div>
 
