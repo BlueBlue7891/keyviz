@@ -225,6 +225,13 @@ export const SPECIAL_KEYS = new Set<string>([
   "PageUp",
   "PageDown",
   "Insert",
+    // Mouse buttons
+  "Left",
+  "Middle",
+  "Right",
+  "Drag",
+  "ScrollUp",
+  "ScrollDown",
 ]);
 
 export class KeyEvent {
