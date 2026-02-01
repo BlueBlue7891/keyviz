@@ -1,15 +1,16 @@
 import { ColorInput } from "@/components/ui/color-picker";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGrid, ItemTitle } from "@/components/ui/item";
+import { Label } from "@/components/ui/label";
 import { NumberInput } from "@/components/ui/number-input";
+import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { useKeyEvent } from "@/stores/key_event";
 import { useKeyStyle } from '@/stores/key_style';
-import { ArrowExpand02Icon, Cursor01Icon, CursorCircleSelection01Icon, CursorEdit01Icon, CursorMagicSelection03FreeIcons, Drag03Icon, EyeIcon, KeyboardIcon, Link02Icon, MouseLeftClick05Icon, PaintBoardIcon, Unlink02Icon } from "@hugeicons/core-free-icons";
+import { ArrowExpand02Icon, BorderAll01Icon, Cursor01Icon, CursorCircleSelection01Icon, CursorEdit01Icon, CursorMagicSelection03FreeIcons, Drag03Icon, EyeIcon, KeyboardIcon, Link02Icon, MouseLeftClick05Icon, PaintBoardIcon, Unlink02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { NumberScrubber } from "../ui/number-input-scrub";
 import { useState } from "react";
 import { Toggle } from "../ui/toggle";
-import { BorderAll01Icon } from "@hugeicons/core-free-icons";
 
 
 export const MouseSettings = () => {
@@ -188,22 +189,34 @@ export const MouseSettings = () => {
             </ItemActions>
         </Item>
 
+        <Item variant="muted">
+            <ItemContent>
+                <ItemTitle>
+                    <HugeiconsIcon icon={BorderAll01Icon} size="1em" /> Radius
+                </ItemTitle>
+                <ItemDescription>
+                    Corner roundness of the indicator background
+                </ItemDescription>
+            </ItemContent>
+            <ItemActions>
+                <div
+                    className="w-5 h-5 border-2 border-primary/50 bg-background"
+                    style={{ borderTopLeftRadius: `${mouse.indicatorRadius * 100}%` }}
+                />
+                <Slider
+                    min={0}
+                    max={0.5}
+                    step={0.01}
+                    value={[mouse.indicatorRadius]}
+                    onValueChange={(value) => setMouseStyle({ indicatorRadius: value[0] })}
+                    className="w-40 h-8 mx-2"
+                    disabled={!mouse.showIndicator}
+                />
+                <Label className="w-[4ch] font-mono text-right">{(mouse.indicatorRadius * 100).toFixed(0)}%</Label>
+            </ItemActions>
+        </Item>
+
         <ItemGrid>
-            <Item variant="muted">
-                <ItemContent>
-                    <ItemTitle>
-                        <HugeiconsIcon icon={PaintBoardIcon} size="1em" /> Background
-                    </ItemTitle>
-                </ItemContent>
-                <ItemActions>
-                    <ColorInput
-                        className="w-32"
-                        value={mouse.indicatorColor}
-                        onChange={(indicatorColor) => setMouseStyle({ indicatorColor })}
-                        disabled={!mouse.showIndicator}
-                    />
-                </ItemActions>
-            </Item>
             <Item variant="muted">
                 <ItemContent>
                     <ItemTitle>
@@ -230,6 +243,21 @@ export const MouseSettings = () => {
                         className="w-32"
                         value={mouse.indicatorHighlightColor}
                         onChange={(indicatorHighlightColor) => setMouseStyle({ indicatorHighlightColor })}
+                        disabled={!mouse.showIndicator}
+                    />
+                </ItemActions>
+            </Item>
+            <Item variant="muted">
+                <ItemContent>
+                    <ItemTitle>
+                        <HugeiconsIcon icon={PaintBoardIcon} size="1em" /> Background
+                    </ItemTitle>
+                </ItemContent>
+                <ItemActions>
+                    <ColorInput
+                        className="w-32"
+                        value={mouse.indicatorColor}
+                        onChange={(indicatorColor) => setMouseStyle({ indicatorColor })}
                         disabled={!mouse.showIndicator}
                     />
                 </ItemActions>
