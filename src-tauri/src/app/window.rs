@@ -1,3 +1,6 @@
+use std::thread;
+use std::time::Duration;
+
 pub fn config_window(window: &tauri::WebviewWindow) {
     window
         .set_ignore_cursor_events(true)
@@ -41,6 +44,28 @@ pub fn config_window(window: &tauri::WebviewWindow) {
                 SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
             );
         }
+
+        // Spawn a background thread to periodically refresh the topmost status
+        // This ensures the window stays on top even when other topmost windows (like app menus) appear
+        let window_clone = window.clone();
+        thread::spawn(move || {
+            loop {
+                thread::sleep(Duration::from_millis(500));
+                if let Ok(hwnd) = window_clone.hwnd() {
+                    unsafe {
+                        SetWindowPos(
+                            HWND(hwnd.0 as isize),
+                            HWND_TOPMOST,
+                            0,
+                            0,
+                            0,
+                            0,
+                            SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+                        );
+                    }
+                }
+            }
+        });
     }
     #[cfg(target_os = "macos")]
     {
