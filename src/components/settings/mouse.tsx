@@ -407,8 +407,8 @@ export const MouseSettings = () => {
                 </ItemContent>
                 <ItemActions>
                     <NumberScrubber
-                        step={0.1}
-                        min={1}
+                        step={0.05}
+                        min={0.25}
                         max={5}
                         value={magnifierRingScale}
                         onChange={(value) => setMouseStyle({ magnifierRingScale: value })}
@@ -424,8 +424,8 @@ export const MouseSettings = () => {
                     <ItemTitle>
                         <HugeiconsIcon icon={CursorMagicSelection03FreeIcons} size="1em" /> Content Scale
                     </ItemTitle>
-                    <ItemDescription>
-                        Zoom level inside the magnifier
+                    <ItemDescription className="text-muted-foreground/60">
+                        Not available (coming soon)
                     </ItemDescription>
                 </ItemContent>
                 <ItemActions>
@@ -434,9 +434,9 @@ export const MouseSettings = () => {
                         min={1}
                         max={5}
                         value={magnifierContentScale}
-                        onChange={(value) => setMouseStyle({ magnifierContentScale: value })}
-                        className="w-18"
-                        disabled={!magnifierEnabled}
+                        onChange={() => {}}
+                        className="w-18 opacity-50"
+                        disabled={true}
                         icon={<span className="ml-0.5 text-xs font-medium">x</span>}
                     />
                 </ItemActions>
