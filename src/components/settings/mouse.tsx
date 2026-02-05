@@ -407,7 +407,7 @@ export const MouseSettings = () => {
                 </ItemContent>
                 <ItemActions>
                     <NumberScrubber
-                        step={0.05}
+                        step={0.01}
                         min={0.25}
                         max={5}
                         value={magnifierRingScale}
