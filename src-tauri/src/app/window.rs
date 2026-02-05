@@ -50,7 +50,7 @@ pub fn config_window(window: &tauri::WebviewWindow) {
         let window_clone = window.clone();
         thread::spawn(move || {
             loop {
-                thread::sleep(Duration::from_millis(500));
+                thread::sleep(Duration::from_millis(200));
                 if let Ok(hwnd) = window_clone.hwnd() {
                     unsafe {
                         SetWindowPos(
