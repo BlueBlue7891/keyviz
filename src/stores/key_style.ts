@@ -79,6 +79,18 @@ export interface MouseSettings {
     indicatorStrokeColor: string;
     indicatorHighlightColor: string;
     indicatorRadius: number;
+    // Magnifier settings
+    magnifierEnabled: boolean;
+    magnifierButtons: {
+        left: boolean;
+        middle: boolean;
+        right: boolean;
+    };
+    magnifierTriggerTime: number;
+    magnifierRingScale: number;
+    magnifierContentScale: number;
+    magnifierGlowEnabled: boolean;
+    magnifierGlowRadius: number;
 }
 
 export interface KeyStyleState {
@@ -173,6 +185,18 @@ const createKeyStyleStore = createSyncedStore<KeyStyleStore>(
             indicatorStrokeColor: "#FFFFFF",
             indicatorHighlightColor: "#00FF6A",
             indicatorRadius: 0.4,
+            // Magnifier defaults
+            magnifierEnabled: false,
+            magnifierButtons: {
+                left: true,
+                middle: true,
+                right: true,
+            },
+            magnifierTriggerTime: 1,
+            magnifierRingScale: 2,
+            magnifierContentScale: 1.5,
+            magnifierGlowEnabled: true,
+            magnifierGlowRadius: 0.05,
         },
 
         setAppearance: (appearance) => set((state) => ({ appearance: { ...state.appearance, ...appearance } })),

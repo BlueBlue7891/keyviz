@@ -6,7 +6,7 @@ import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { useKeyEvent } from "@/stores/key_event";
 import { useKeyStyle } from '@/stores/key_style';
-import { ArrowExpand02Icon, BorderAll01Icon, Cursor01Icon, CursorCircleSelection01Icon, CursorEdit01Icon, CursorMagicSelection03FreeIcons, Drag03Icon, EyeIcon, KeyboardIcon, Link02Icon, MouseLeftClick05Icon, PaintBoardIcon, Unlink02Icon } from "@hugeicons/core-free-icons";
+import { ArrowExpand02Icon, BorderAll01Icon, Cursor01Icon, CursorCircleSelection01Icon, CursorEdit01Icon, CursorMagicSelection03FreeIcons, Drag03Icon, EyeIcon, KeyboardIcon, Link02Icon, MouseLeftClick05Icon, PaintBoardIcon, Unlink02Icon, SearchVisualIcon, Mouse02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { NumberScrubber } from "../ui/number-input-scrub";
 import { useState } from "react";
@@ -24,6 +24,15 @@ export const MouseSettings = () => {
     const setShowMouseEvents = useKeyEvent(state => state.setShowMouseEvents);
 
     const [offsetLinked, setOffsetLinked] = useState(true);
+
+    // Provide defaults for magnifier settings to handle old data
+    const magnifierEnabled = mouse.magnifierEnabled ?? false;
+    const magnifierButtons = mouse.magnifierButtons ?? { left: true, middle: true, right: true };
+    const magnifierTriggerTime = mouse.magnifierTriggerTime ?? 1;
+    const magnifierRingScale = mouse.magnifierRingScale ?? 2;
+    const magnifierContentScale = mouse.magnifierContentScale ?? 1.5;
+    const magnifierGlowEnabled = mouse.magnifierGlowEnabled ?? true;
+    const magnifierGlowRadius = mouse.magnifierGlowRadius ?? 0.05;
 
     return <div className="flex flex-col gap-y-4 p-6">
         <h1 className="text-xl font-semibold">Mouse</h1>
@@ -302,6 +311,183 @@ export const MouseSettings = () => {
                     className="w-18"
                     disabled={offsetLinked}
                 />
+            </ItemActions>
+        </Item>
+
+        <h2 className="text-sm text-muted-foreground font-medium mt-2">Magnifier</h2>
+        <Item variant="muted">
+            <ItemContent>
+                <ItemTitle>
+                    <HugeiconsIcon icon={SearchVisualIcon} size="1em" /> Enable Magnifier
+                </ItemTitle>
+                <ItemDescription>
+                    Hold mouse button to activate magnifier effect
+                </ItemDescription>
+            </ItemContent>
+            <ItemActions>
+                <Switch
+                    checked={magnifierEnabled}
+                    onCheckedChange={(value) => setMouseStyle({ magnifierEnabled: value })}
+                />
+            </ItemActions>
+        </Item>
+
+        <Item variant="muted">
+            <ItemContent>
+                <ItemTitle>
+                    <HugeiconsIcon icon={Mouse02Icon} size="1em" /> Active Buttons
+                </ItemTitle>
+                <ItemDescription>
+                    Which mouse buttons trigger the magnifier
+                </ItemDescription>
+            </ItemContent>
+            <ItemActions>
+                <Toggle
+                    variant="default"
+                    pressed={magnifierButtons.left}
+                    onPressedChange={(pressed) => setMouseStyle({ magnifierButtons: { ...magnifierButtons, left: pressed } })}
+                    aria-label="Left button"
+                    disabled={!magnifierEnabled}
+                >
+                    <span className="text-xs font-medium">L</span>
+                </Toggle>
+                <Toggle
+                    variant="default"
+                    pressed={magnifierButtons.middle}
+                    onPressedChange={(pressed) => setMouseStyle({ magnifierButtons: { ...magnifierButtons, middle: pressed } })}
+                    aria-label="Middle button"
+                    disabled={!magnifierEnabled}
+                >
+                    <span className="text-xs font-medium">M</span>
+                </Toggle>
+                <Toggle
+                    variant="default"
+                    pressed={magnifierButtons.right}
+                    onPressedChange={(pressed) => setMouseStyle({ magnifierButtons: { ...magnifierButtons, right: pressed } })}
+                    aria-label="Right button"
+                    disabled={!magnifierEnabled}
+                >
+                    <span className="text-xs font-medium">R</span>
+                </Toggle>
+            </ItemActions>
+        </Item>
+
+        <ItemGrid>
+            <Item variant="muted">
+                <ItemContent>
+                    <ItemTitle>
+                        <HugeiconsIcon icon={CursorCircleSelection01Icon} size="1em" /> Trigger Time
+                    </ItemTitle>
+                    <ItemDescription>
+                        Seconds to hold before activating
+                    </ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                    <NumberScrubber
+                        step={0.1}
+                        min={0.1}
+                        max={5}
+                        value={magnifierTriggerTime}
+                        onChange={(value) => setMouseStyle({ magnifierTriggerTime: value })}
+                        className="w-20"
+                        disabled={!magnifierEnabled}
+                        icon={<span className="ml-0.5 text-xs font-medium">s</span>}
+                    />
+                </ItemActions>
+            </Item>
+
+            <Item variant="muted">
+                <ItemContent>
+                    <ItemTitle>
+                        <HugeiconsIcon icon={ArrowExpand02Icon} size="1em" /> Ring Scale
+                    </ItemTitle>
+                    <ItemDescription>
+                        Size multiplier for magnified ring
+                    </ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                    <NumberScrubber
+                        step={0.1}
+                        min={1}
+                        max={5}
+                        value={magnifierRingScale}
+                        onChange={(value) => setMouseStyle({ magnifierRingScale: value })}
+                        className="w-18"
+                        disabled={!magnifierEnabled}
+                        icon={<span className="ml-0.5 text-xs font-medium">x</span>}
+                    />
+                </ItemActions>
+            </Item>
+
+            <Item variant="muted">
+                <ItemContent>
+                    <ItemTitle>
+                        <HugeiconsIcon icon={CursorMagicSelection03FreeIcons} size="1em" /> Content Scale
+                    </ItemTitle>
+                    <ItemDescription>
+                        Zoom level inside the magnifier
+                    </ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                    <NumberScrubber
+                        step={0.1}
+                        min={1}
+                        max={5}
+                        value={magnifierContentScale}
+                        onChange={(value) => setMouseStyle({ magnifierContentScale: value })}
+                        className="w-18"
+                        disabled={!magnifierEnabled}
+                        icon={<span className="ml-0.5 text-xs font-medium">x</span>}
+                    />
+                </ItemActions>
+            </Item>
+        </ItemGrid>
+
+        <Item variant="muted">
+            <ItemContent>
+                <ItemTitle>
+                    <HugeiconsIcon icon={CursorMagicSelection03FreeIcons} size="1em" /> Glow Effect
+                </ItemTitle>
+                <ItemDescription>
+                    Show glowing aura around the magnifier
+                </ItemDescription>
+            </ItemContent>
+            <ItemActions>
+                <Switch
+                    checked={magnifierGlowEnabled}
+                    onCheckedChange={(value) => setMouseStyle({ magnifierGlowEnabled: value })}
+                    disabled={!magnifierEnabled}
+                />
+            </ItemActions>
+        </Item>
+
+        <Item variant="muted">
+            <ItemContent>
+                <ItemTitle>
+                    <HugeiconsIcon icon={ArrowExpand02Icon} size="1em" /> Glow Radius
+                </ItemTitle>
+                <ItemDescription>
+                    Size of the glow effect around magnifier
+                </ItemDescription>
+            </ItemContent>
+            <ItemActions>
+                <div
+                    className="w-5 h-5 rounded-full mr-2"
+                    style={{ 
+                        boxShadow: `0 0 ${magnifierGlowRadius * 20}px ${magnifierGlowRadius * 10}px currentColor`,
+                        opacity: magnifierGlowEnabled ? 1 : 0.3 
+                    }}
+                />
+                <Slider
+                    min={0.01}
+                    max={0.5}
+                    step={0.01}
+                    value={[magnifierGlowRadius]}
+                    onValueChange={(value) => setMouseStyle({ magnifierGlowRadius: value[0] })}
+                    className="w-40 h-8 mx-2"
+                    disabled={!magnifierEnabled || !magnifierGlowEnabled}
+                />
+                <Label className="w-[4ch] font-mono text-right">{(magnifierGlowRadius * 100).toFixed(0)}%</Label>
             </ItemActions>
         </Item>
 

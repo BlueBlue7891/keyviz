@@ -4,6 +4,7 @@ import { useKeyStyle } from "@/stores/key_style";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { MouseIndicator } from "./mouse-indicator";
+import { MouseMagnifier } from "./mouse-magnifier";
 
 const MIN_CLICK_DISPLAY_MS = 200;
 
@@ -14,37 +15,75 @@ export const MouseOverlay = () => {
     const animationDuration = useKeyStyle(state => state.appearance.animationDuration);
 
     const [show, setShow] = useState(false);
+    const [isMagnifierActive, setIsMagnifierActive] = useState(false);
 
     const positionRef = useRef<HTMLDivElement>(null);
     const timeoutRef = useRef<NodeJS.Timeout | null>(null);
     const pressTimestampRef = useRef<number | null>(null);
+    const magnifierTimerRef = useRef<NodeJS.Timeout | null>(null);
+    const lastButtonRef = useRef<string | null>(null);
 
-    // Handle minimum display duration for mouse clicks
+    // Safely get magnifier settings
+    const magnifierEnabled = style.magnifierEnabled ?? false;
+    const magnifierRingScale = style.magnifierRingScale ?? 2;
+    const magnifierButtons = style.magnifierButtons ?? { left: true, middle: true, right: true };
+    const magnifierTriggerTime = style.magnifierTriggerTime ?? 1;
+
+    // Handle mouse button press/release and magnifier logic
     useEffect(() => {
         if (pressedMouseButton) {
-            // Mouse button pressed - show immediately and record timestamp
+            // Mouse button pressed
+            lastButtonRef.current = pressedMouseButton;
             setShow(true);
             pressTimestampRef.current = Date.now();
-            // Clear any pending timeout
+            
+            // Clear any pending hide timeout
             if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current);
                 timeoutRef.current = null;
             }
-        } else if (show && pressTimestampRef.current) {
-            // Mouse button released - check if minimum duration has passed
-            const elapsed = Date.now() - pressTimestampRef.current;
             
-            if (elapsed >= MIN_CLICK_DISPLAY_MS) {
-                // Already displayed long enough - hide immediately
-                setShow(false);
-                pressTimestampRef.current = null;
-            } else {
-                // Need to maintain visibility for remaining time
-                timeoutRef.current = setTimeout(() => {
+            // Check if this button should trigger magnifier
+            const buttonMap: Record<string, boolean> = {
+                "Left": magnifierButtons.left,
+                "Middle": magnifierButtons.middle,
+                "Right": magnifierButtons.right,
+            };
+            
+            // Start magnifier timer if enabled and button is allowed
+            if (magnifierEnabled && buttonMap[pressedMouseButton]) {
+                // Clear any existing magnifier timer first
+                if (magnifierTimerRef.current) {
+                    clearTimeout(magnifierTimerRef.current);
+                }
+                
+                magnifierTimerRef.current = setTimeout(() => {
+                    setIsMagnifierActive(true);
+                }, magnifierTriggerTime * 1000);
+            }
+        } else {
+            // Mouse button released - ALWAYS clear magnifier timer and hide magnifier
+            if (magnifierTimerRef.current) {
+                clearTimeout(magnifierTimerRef.current);
+                magnifierTimerRef.current = null;
+            }
+            setIsMagnifierActive(false);
+            lastButtonRef.current = null;
+            
+            // Handle click highlight hide logic
+            if (show && pressTimestampRef.current) {
+                const elapsed = Date.now() - pressTimestampRef.current;
+                
+                if (elapsed >= MIN_CLICK_DISPLAY_MS) {
                     setShow(false);
                     pressTimestampRef.current = null;
-                    timeoutRef.current = null;
-                }, MIN_CLICK_DISPLAY_MS - elapsed);
+                } else {
+                    timeoutRef.current = setTimeout(() => {
+                        setShow(false);
+                        pressTimestampRef.current = null;
+                        timeoutRef.current = null;
+                    }, MIN_CLICK_DISPLAY_MS - elapsed);
+                }
             }
         }
 
@@ -52,24 +91,22 @@ export const MouseOverlay = () => {
             if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current);
             }
+            if (magnifierTimerRef.current) {
+                clearTimeout(magnifierTimerRef.current);
+            }
         };
-    }, [pressedMouseButton, show]);
+    }, [pressedMouseButton]); // Only depend on pressedMouseButton
 
     // Subscribe to mouse movement without re-rendering React
     useEffect(() => {
         if (!positionRef.current) return;
 
-        // Get the device pixel ratio for coordinate conversion
-        // rdev returns physical coordinates, but CSS uses logical pixels
         const devicePixelRatio = window.devicePixelRatio || 1;
 
-        // Zustand subscribe allows us to listen to changes without triggering a component re-render
         const unsubscribe = useKeyEvent.subscribe((state) => {
             const { x, y } = state.mouse;
 
-            // Basic visibility check inside the loop to avoid lagging behind state updates
             if (!style.keepHighlight && !state.pressedMouseButton && !style.showIndicator) {
-                // positionRef.current.style.opacity = '0';
                 return;
             }
 
@@ -81,11 +118,14 @@ export const MouseOverlay = () => {
     }, [style.showClicks, style.keepHighlight, style.showIndicator]);
 
     // Logic to determine if we should render anything at all to keep DOM light
-    const shouldRender = style.showClicks || style.keepHighlight || style.showIndicator;
+    const shouldRender = style.showClicks || style.keepHighlight || style.showIndicator || magnifierEnabled;
     if (!shouldRender) return null;
 
     const isVisible = show || style.keepHighlight;
     const indicatorVisible = style.alwaysShowIndicator || wheel !== 0 || pressedMouseButton;
+
+    // Calculate sizes based on magnifier state
+    const currentSize = isMagnifierActive ? style.size * magnifierRingScale : style.size;
 
     return (
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
@@ -93,11 +133,12 @@ export const MouseOverlay = () => {
                 ref={positionRef}
                 className="absolute top-0 left-0 will-change-transform"
                 style={{
-                    width: style.size,
-                    height: style.size,
+                    width: currentSize,
+                    height: currentSize,
                 }}
             >
-                {style.showClicks && (
+                {/* Regular click highlight ring - hidden when magnifier is active */}
+                {style.showClicks && !isMagnifierActive && (
                     <motion.div
                         className="w-full h-full"
                         initial={false}
@@ -117,6 +158,9 @@ export const MouseOverlay = () => {
                         }}
                     />
                 )}
+
+                {/* Magnifier Effect */}
+                <MouseMagnifier isActive={isMagnifierActive} baseSize={style.size} />
 
                 {style.showIndicator &&
                     <motion.div
