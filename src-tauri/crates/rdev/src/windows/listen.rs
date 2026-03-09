@@ -40,7 +40,8 @@ unsafe fn raw_callback(
                 usb_hid: 0,
                 extra_data: f_get_extra_data(lpdata),
             };
-            if let Some(callback) = &mut GLOBAL_CALLBACK {
+            let callback = &raw mut GLOBAL_CALLBACK;
+            if let Some(callback) = (*callback).as_mut() {
                 callback(event);
             }
         }
